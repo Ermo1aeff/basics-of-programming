@@ -8,9 +8,15 @@ using namespace std;
 
 // Вывод вектора
 void output(vector<int>* vect, int& vSize) {
-	for (int i = 0; i < vSize; i++)
+
+	if (vect->empty()) {
+		cout << "Вектор пуст!" << endl << endl;
+		return;
+	}
+
+	for (int i = 0; i < vect->size(); i++)
 		cout << (*vect)[i] << " ";
-	cout << endl;
+	cout << endl << endl;
 }
 
 // Добавление средного значения округленного к меньшему 
@@ -18,38 +24,77 @@ void addAverage(vector<int>* vect, int& vSize) {
 	int sum{};
 	for (int i = 0; i < vSize; i++)
 		sum += (*vect)[i];
-	vect->push_back(sum / vSize++);
+
+	string inptPosStr{};
+	int inputPosition{};
+	
+	while (true) {
+		cout << "Укажите позицию, в которую нужно вставить среднее значение: " << endl;
+		cout << "Допустимый диапазн: от 0 до " << vSize << " :";
+		cin >> inptPosStr;
+		cout << endl;
+		try
+		{
+			inputPosition = stoi(inptPosStr);
+			if ((inputPosition < 0) || (inputPosition > vSize)) throw "Указан не верный диапазон, повторите попытку!";
+			break;
+		}
+		catch (const char* ErrorMessage)
+		{
+			cout << ErrorMessage << endl;
+		}
+		catch (const std::exception&)
+		{
+			cout << "Указан неправильное значение, повторите попытку!" << endl;
+		}
+	}
+
+	cout << "Среднее значение вектора: " << sum / vSize << endl;
+
+	vect->insert(vect->begin() + inputPosition,  sum / vSize++);
+
+	//vect->push_back(sum / vSize++);
 }
 
 // Удаление максимального или минимального значения в зависимости от выбора передаваемого аргумента
 void deleteMaxOrMin(vector<int>* vect, int& vSize, bool choice) { // false - мин. / true - макс.
 
-	int srchVal{}; // Индекс искомого элемента
-	if (choice) { // Поиск максимального элемента вектора
-		srchVal = (*vect)[0];
-		for (int i = 1; i < vSize; i++)
-			srchVal = (*vect)[i] > srchVal ? (*vect)[i] : srchVal;
-	}
-	else { // Поиск минимального элемента вектора
-		srchVal = (*vect)[0];
-		for (int i = 1; i < vSize; i++)
-			srchVal = (*vect)[i] < srchVal ? (*vect)[i] : srchVal;
-	}
-
-	int i{};
-	while (i < vSize) // Удаление из вектора всех элементов равных искомому значению
+	if (vSize)
 	{
-		if ((*vect)[i] == srchVal) {
-			vect->erase(vect->begin() + i--);
-			vSize--;
+		int srchVal{}; // Индекс искомого элемента
+		if (choice) { // Поиск максимального элемента вектора
+			srchVal = (*vect)[0];
+			for (int i = 1; i < vSize; i++)
+				srchVal = (*vect)[i] > srchVal ? (*vect)[i] : srchVal;
+
+			cout << "Максимальный элемент вектора: " << srchVal << endl;
 		}
-		i++;
+		else { // Поиск минимального элемента вектора
+			srchVal = (*vect)[0];
+			for (int i = 1; i < vSize; i++)
+				srchVal = (*vect)[i] < srchVal ? (*vect)[i] : srchVal;
+
+			cout << "Минимальный элемент вектора: " << srchVal << endl;
+		}
+
+		int i{};
+		while (i < vSize) // Удаление из вектора всех элементов равных искомому значению
+		{
+			if ((*vect)[i] == srchVal) {
+				vect->erase(vect->begin() + i--);
+				vSize--;
+			}
+			i++;
+		}
+	}
+	else {
+		cout << "Невозможно определить минимальный или максимальный элемент, так как вектор пуст!" << endl;
 	}
 }
 
 void main() {
 
-	SetConsoleCP(1251);
+	//SetConsoleCP(1251);
 	SetConsoleOutputCP(1251); // Добавление русской ASCII кодировки
 	setlocale(LC_ALL, "rus");
 
@@ -82,5 +127,8 @@ void main() {
 	deleteMaxOrMin(&vect, vSize, true);
 	cout << "Вектор с удаленными максимальными значениями: " << endl;
 	output(&vect, vSize);
+
+	cin.get();
+	cin.get();
 
 }
