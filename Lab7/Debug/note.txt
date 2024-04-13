@@ -1,0 +1,32 @@
+laptops:
+  - model: Ноутбук Apple MacBook Air 13 M1/8/256 Space Gray (MGN63)
+    dimensions:
+        height: 16.1
+        width: 304
+        length: 212
+    weight: 1.29
+    price: 94499
+
+  - model: Ноутбук Apple MacBook Pro 14 M3 Pro 11/14 core/18/512 Space Black (MRX33)
+    dimensions: 
+        height: 16
+        width: 313
+        length: 221.2
+    weight: 1.61
+    price: 229999
+
+  - model: 
+    dimensions: 
+        height: 
+        width: 
+        length: 
+    weight: 
+    price: 
+
+  - model: 
+    dimensions: 
+        height: 
+        width: 
+        length: 
+    weight: 
+    price: 
